@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -11,6 +10,9 @@ import {
   Sun,
   Star,
   ChevronRight,
+  Crown,
+  Heart,
+  BookOpen,
 } from "lucide-react";
 
 import Header from "@/components/Header";
@@ -26,9 +28,9 @@ const mahavidyas = [
     subtitleEn: "The Power of Time",
     subtitleHi: "काल की अधिष्ठात्री शक्ति",
     descriptionEn:
-      "The divine form associated with time, transformation, courage and spiritual power.",
+      "Maa Kali represents the eternal power of time, transformation and liberation. She symbolizes the destruction of ignorance, fear and negative forces, guiding devotees towards courage, spiritual awakening and the realization of ultimate truth. Her fierce form reminds us that change is inevitable and divine power exists beyond all limitations.",
     descriptionHi:
-      "समय, परिवर्तन, साहस और आध्यात्मिक शक्ति से जुड़ा दिव्य स्वरूप।",
+      "माँ काली समय, परिवर्तन और मोक्ष की शाश्वत शक्ति का प्रतीक हैं। उनका स्वरूप अज्ञान, भय और नकारात्मक शक्तियों के विनाश का संदेश देता है। वे भक्तों को साहस, आध्यात्मिक जागृति और परम सत्य की अनुभूति की ओर प्रेरित करती हैं। उनका दिव्य स्वरूप हमें जीवन में परिवर्तन को स्वीकार करने और अपनी आंतरिक शक्ति पहचानने की प्रेरणा देता है।",
     image: "/images/kali.jpg",
   },
   {
@@ -37,9 +39,9 @@ const mahavidyas = [
     subtitleEn: "The Divine Guide",
     subtitleHi: "दिव्य मार्गदर्शिका",
     descriptionEn:
-      "A revered form associated with compassion, guidance, wisdom and protection.",
+      "Maa Tara is worshipped as the compassionate divine guide who leads devotees through difficulties towards wisdom and spiritual understanding. Her name signifies the one who helps beings cross the ocean of worldly existence. She represents compassion, protection, knowledge and divine guidance, inspiring seekers to move forward with faith and confidence.",
     descriptionHi:
-      "करुणा, मार्गदर्शन, ज्ञान और संरक्षण से जुड़ा पूजनीय स्वरूप।",
+      "माँ तारा करुणा, संरक्षण और दिव्य मार्गदर्शन की अधिष्ठात्री देवी मानी जाती हैं। उनका स्वरूप भक्तों को कठिनाइयों से पार ले जाकर ज्ञान और आध्यात्मिक समझ की ओर प्रेरित करता है। तारा का अर्थ है तारने वाली अर्थात संसार रूपी सागर से पार लगाने वाली शक्ति। उनकी उपासना में श्रद्धा, विश्वास, करुणा और ज्ञान का विशेष महत्व है।",
     image: "/images/tara.jpg",
   },
   {
@@ -48,9 +50,9 @@ const mahavidyas = [
     subtitleEn: "The Beauty of the Three Worlds",
     subtitleHi: "त्रिलोक की परम सुंदरी",
     descriptionEn:
-      "The divine form associated with beauty, harmony, bliss and supreme consciousness.",
+      "Maa Tripura Sundari represents supreme beauty, divine bliss, harmony and the highest state of consciousness. She is revered as the embodiment of the graceful and creative power of the universe. Her form symbolizes the unity of spiritual wisdom and worldly harmony, reminding devotees that true beauty comes from inner purity, devotion and awareness of the divine.",
     descriptionHi:
-      "सौंदर्य, सामंजस्य, आनंद और परम चेतना से जुड़ा दिव्य स्वरूप।",
+      "माँ त्रिपुर सुंदरी परम सौंदर्य, दिव्य आनंद, सामंजस्य और सर्वोच्च चेतना का स्वरूप हैं। उन्हें ब्रह्मांड की सृजनात्मक एवं सौम्य शक्ति के रूप में पूजा जाता है। उनका दिव्य स्वरूप आध्यात्मिक ज्ञान और सांसारिक संतुलन के सुंदर संगम को दर्शाता है। उनकी उपासना आंतरिक पवित्रता, भक्ति और दिव्य चेतना के महत्व को समझने की प्रेरणा देती है।",
     image: "/images/tripura-sundari.jpg",
   },
   {
@@ -59,9 +61,9 @@ const mahavidyas = [
     subtitleEn: "The Queen of the Universe",
     subtitleHi: "समस्त ब्रह्मांड की अधिष्ठात्री",
     descriptionEn:
-      "The divine mother associated with the universe, cosmic space and creation.",
+      "Maa Bhuvaneshwari is revered as the divine mother who presides over the universe and cosmic space. Her name reflects her connection with all worlds and the infinite expanse of creation. She represents nurturing energy, compassion, abundance and the vastness of existence. Her divine form reminds devotees that the entire universe is held within the grace of the Supreme Mother.",
     descriptionHi:
-      "ब्रह्मांड, आकाश और सृष्टि के विस्तार से जुड़ा दिव्य स्वरूप।",
+      "माँ भुवनेश्वरी समस्त ब्रह्मांड और सृष्टि के विस्तार की अधिष्ठात्री देवी मानी जाती हैं। उनका नाम ही भुवनों अर्थात समस्त लोकों की स्वामिनी होने का भाव प्रकट करता है। वे मातृत्व, करुणा, पालन-पोषण और अनंत आकाश की शक्ति का प्रतीक हैं। उनका स्वरूप यह संदेश देता है कि संपूर्ण सृष्टि परम शक्ति की दिव्य चेतना में समाहित है।",
     image: "/images/Bhuvaneshwari.jpg",
   },
   {
@@ -70,9 +72,9 @@ const mahavidyas = [
     subtitleEn: "The Power of Transformation",
     subtitleHi: "परिवर्तन की दिव्य शक्ति",
     descriptionEn:
-      "A powerful form representing spiritual discipline, devotion and divine energy.",
+      "Maa Bhairavi represents intense divine energy, spiritual discipline and the transformative power of devotion. Her fierce yet compassionate form inspires seekers to overcome fear, ignorance and inner weaknesses. She symbolizes determination, courage and the strength required for spiritual growth. Her worship is associated with dedication, self-discipline and unwavering faith in the Divine Mother.",
     descriptionHi:
-      "आध्यात्मिक अनुशासन, भक्ति और दिव्य ऊर्जा का शक्तिशाली स्वरूप।",
+      "माँ भैरवी तीव्र दिव्य ऊर्जा, आध्यात्मिक अनुशासन और परिवर्तन की शक्ति का स्वरूप हैं। उनका उग्र किंतु करुणामयी स्वरूप साधकों को भय, अज्ञान और आंतरिक दुर्बलताओं पर विजय पाने की प्रेरणा देता है। वे दृढ़ संकल्प, साहस और आध्यात्मिक उन्नति के लिए आवश्यक आत्मबल का प्रतीक हैं। उनकी उपासना में समर्पण, साधना और अटूट श्रद्धा का विशेष महत्व है।",
     image: "/images/Bhairavi.jpg",
   },
   {
@@ -81,9 +83,9 @@ const mahavidyas = [
     subtitleEn: "The Power of Self-Sacrifice",
     subtitleHi: "आत्मबलिदान की शक्ति",
     descriptionEn:
-      "A symbolic form representing sacrifice, transformation and spiritual awareness.",
+      "Maa Chhinnamasta is one of the most profound and symbolic forms of the Divine Mother. Her appearance represents self-sacrifice, control over desires, the cycle of life and death, and the transcendence of ego. She teaches that spiritual awakening requires courage, awareness and freedom from attachment. Her form is a reminder of the deeper mysteries of creation and divine consciousness.",
     descriptionHi:
-      "त्याग, परिवर्तन और आध्यात्मिक चेतना का प्रतीकात्मक स्वरूप।",
+      "माँ छिन्नमस्ता आदिशक्ति का अत्यंत रहस्यमयी और प्रतीकात्मक स्वरूप हैं। उनका दिव्य स्वरूप आत्मबलिदान, इच्छाओं पर नियंत्रण, जीवन-मृत्यु के चक्र और अहंकार से मुक्ति का संदेश देता है। वे साधक को साहस, आत्मबोध और मोह से ऊपर उठने की प्रेरणा देती हैं। उनका स्वरूप सृष्टि के गहन रहस्यों और परम चेतना की अनुभूति का प्रतीक माना जाता है।",
     image: "/images/Chhinnamasta.jpg",
   },
   {
@@ -92,9 +94,9 @@ const mahavidyas = [
     subtitleEn: "The Wisdom Beyond Appearances",
     subtitleHi: "गहन आध्यात्मिक ज्ञान",
     descriptionEn:
-      "A form associated with wisdom, detachment and understanding life's deeper realities.",
+      "Maa Dhumavati represents the deeper wisdom hidden behind life's difficult experiences, impermanence and detachment. Her form teaches that truth is not always found in outward beauty or material abundance. She symbolizes patience, introspection, spiritual maturity and the ability to discover wisdom even in challenging circumstances. Her worship reminds seekers to look beyond appearances and understand the temporary nature of worldly existence.",
     descriptionHi:
-      "ज्ञान, वैराग्य और जीवन की गहरी वास्तविकताओं को समझने से जुड़ा स्वरूप।",
+      "माँ धूमावती जीवन के कठिन अनुभवों, नश्वरता और वैराग्य के पीछे छिपे गहन आध्यात्मिक ज्ञान का प्रतीक हैं। उनका स्वरूप यह सिखाता है कि सत्य केवल बाहरी सुंदरता या सांसारिक वैभव में नहीं मिलता। वे धैर्य, आत्मचिंतन, आध्यात्मिक परिपक्वता और विपरीत परिस्थितियों में भी ज्ञान प्राप्त करने की प्रेरणा देती हैं। उनकी उपासना साधक को बाहरी आकर्षण से परे जीवन की वास्तविकता समझने का संदेश देती है।",
     image: "/images/Dhumavati.jpg",
   },
   {
@@ -103,10 +105,11 @@ const mahavidyas = [
     subtitleEn: "The Divine Power of Stambhan",
     subtitleHi: "स्तंभन शक्ति की अधिष्ठात्री",
     descriptionEn:
-      "A revered Mahavidya associated with the power of stillness, protection and victory.",
+      "Maa Baglamukhi, also known as Maa Pitambara, is the eighth Mahavidya and is revered for her extraordinary power of Stambhan. Her divine energy symbolizes the ability to bring harmful actions, negative influences and uncontrolled speech to stillness. She is worshipped for protection, courage, clarity, victory over adversity and inner strength. Her yellow attire represents auspiciousness, spiritual radiance and the sacred Pitambara tradition. Devotees approach Maa Baglamukhi with faith and devotion for divine guidance and protection.",
     descriptionHi:
-      "स्तंभन शक्ति, संरक्षण और विजय से जुड़ी पूजनीय महाविद्या।",
+      "माँ बगलामुखी, जिन्हें माँ पीताम्बरा के नाम से भी जाना जाता है, दशमहाविद्याओं में आठवीं महाविद्या हैं। वे अपनी अद्भुत स्तंभन शक्ति के लिए विशेष रूप से पूजनीय हैं। उनकी दिव्य शक्ति हानिकारक गतिविधियों, नकारात्मक प्रभावों और अनियंत्रित वाणी को नियंत्रित करने का प्रतीक है। उनकी उपासना संरक्षण, साहस, स्पष्टता, विपरीत परिस्थितियों पर विजय और आंतरिक शक्ति के लिए की जाती है। उनका पीतवर्ण स्वरूप मंगल, आध्यात्मिक तेज और पीताम्बरा परंपरा का प्रतीक है। भक्त श्रद्धा और भक्ति के साथ माँ का आशीर्वाद एवं संरक्षण प्राप्त करने की कामना करते हैं।",
     image: "/images/Baglamukhi.jpg",
+    featured: true,
   },
   {
     en: "Maa Matangi",
@@ -114,9 +117,9 @@ const mahavidyas = [
     subtitleEn: "The Goddess of Knowledge",
     subtitleHi: "ज्ञान और कला की देवी",
     descriptionEn:
-      "The divine form associated with knowledge, expression, music and the arts.",
+      "Maa Matangi represents divine knowledge, wisdom, music, speech and artistic expression. She is revered as the goddess who blesses devotees with creativity, eloquence, learning and refined understanding. Her association with music and the veena symbolizes the harmony of knowledge and artistic discipline. Her worship inspires seekers to use their words, talents and knowledge with awareness, humility and devotion.",
     descriptionHi:
-      "ज्ञान, अभिव्यक्ति, संगीत और कला से जुड़ा दिव्य स्वरूप।",
+      "माँ मातंगी ज्ञान, बुद्धि, संगीत, वाणी और कलात्मक अभिव्यक्ति की अधिष्ठात्री देवी मानी जाती हैं। वे भक्तों को रचनात्मकता, मधुर वाणी, विद्या और गहन समझ का आशीर्वाद प्रदान करने वाली शक्ति हैं। वीणा और संगीत से उनका संबंध ज्ञान तथा कला के सामंजस्य को दर्शाता है। उनकी उपासना साधक को अपनी वाणी, प्रतिभा और ज्ञान का उपयोग विनम्रता, जागरूकता और भक्ति के साथ करने की प्रेरणा देती है।",
     image: "/images/Matangi.jpg",
   },
   {
@@ -125,9 +128,9 @@ const mahavidyas = [
     subtitleEn: "The Goddess of Prosperity",
     subtitleHi: "समृद्धि और वैभव की देवी",
     descriptionEn:
-      "The divine form associated with prosperity, abundance, fortune and auspiciousness.",
+      "Maa Kamala is the tenth Mahavidya and represents prosperity, abundance, fortune and auspiciousness. She is closely associated with the divine grace of Goddess Lakshmi and the lotus, which symbolizes purity, beauty and spiritual abundance. Her form reminds devotees that true prosperity includes not only material well-being but also generosity, gratitude, harmony and inner fulfillment. Her worship is associated with the aspiration for a balanced and meaningful life.",
     descriptionHi:
-      "समृद्धि, वैभव, सौभाग्य और मंगल से जुड़ा दिव्य स्वरूप।",
+      "माँ कमला दशमहाविद्याओं में दसवीं महाविद्या हैं और समृद्धि, वैभव, सौभाग्य तथा मंगल की अधिष्ठात्री मानी जाती हैं। उनका संबंध माँ लक्ष्मी की दिव्य कृपा और कमल पुष्प से जुड़ा है, जो पवित्रता, सौंदर्य और आध्यात्मिक समृद्धि का प्रतीक है। उनका स्वरूप यह संदेश देता है कि सच्ची समृद्धि केवल धन-संपत्ति तक सीमित नहीं, बल्कि उदारता, कृतज्ञता, सामंजस्य और आंतरिक संतोष में भी निहित है। उनकी उपासना संतुलित और सार्थक जीवन की मंगलकामना से जुड़ी है।",
     image: "/images/Kamala.jpg",
   },
 ];
@@ -141,29 +144,22 @@ export default function DashamahavidyaPage() {
       <Header />
 
       <main>
-        {/* HERO SECTION */}
+        {/* HERO */}
         <section className="relative isolate overflow-hidden border-b border-[#d6ad62]/20">
-          <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(214,173,98,0.20),transparent_60%)]" />
+          <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(214,173,98,0.22),transparent_62%)]" />
+          <div className="absolute -left-32 top-20 -z-10 h-80 w-80 rounded-full bg-[#a56a25]/10 blur-[110px]" />
+          <div className="absolute -right-32 bottom-0 -z-10 h-96 w-96 rounded-full bg-[#d6ad62]/10 blur-[120px]" />
 
-          <div className="absolute -left-32 top-20 -z-10 h-72 w-72 rounded-full bg-[#a56a25]/10 blur-[100px]" />
-          <div className="absolute -right-32 bottom-0 -z-10 h-80 w-80 rounded-full bg-[#d6ad62]/10 blur-[110px]" />
-
-          <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
+          <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20">
             <div className="mx-auto max-w-4xl text-center">
-              <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-[#d6ad62]/50 bg-gradient-to-br from-[#d6ad62]/20 to-transparent shadow-[0_0_55px_rgba(214,173,98,0.13)]">
-                <Flower2
-                  size={38}
-                  strokeWidth={1.2}
-                  className="text-[#e6c27d]"
-                />
+              <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-[#d6ad62]/50 bg-gradient-to-br from-[#d6ad62]/20 to-transparent shadow-[0_0_55px_rgba(214,173,98,0.15)]">
+                <Flower2 size={38} strokeWidth={1.2} className="text-[#e6c27d]" />
               </div>
 
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d6ad62]/30 bg-[#d6ad62]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6ad62]/30 bg-[#d6ad62]/10 px-4 py-2">
                 <Sparkles size={14} className="text-[#e6c27d]" />
-                <span className="text-[10px] font-semibold tracking-[0.24em] text-[#e6c27d] sm:text-xs">
-                  {hindi
-                    ? "दिव्य शक्ति के दस स्वरूप"
-                    : "TEN FORMS OF DIVINE WISDOM"}
+                <span className="text-[10px] font-semibold tracking-[0.22em] text-[#e6c27d] sm:text-xs">
+                  {hindi ? "दिव्य शक्ति के दस स्वरूप" : "TEN FORMS OF DIVINE WISDOM"}
                 </span>
               </div>
 
@@ -171,24 +167,30 @@ export default function DashamahavidyaPage() {
                 {hindi ? "दशमहाविद्या" : "Dashamahavidya"}
               </h1>
 
-              <div className="mx-auto mt-6 flex items-center justify-center gap-3">
+              <p className="mt-3 font-[var(--font-playfair)] text-lg text-[#d6ad62] sm:text-2xl">
+                {hindi
+                  ? "आदिशक्ति के दस दिव्य स्वरूप"
+                  : "Ten Divine Manifestations of Adi Shakti"}
+              </p>
+
+              <div className="mx-auto mt-7 flex items-center justify-center gap-3">
                 <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#d6ad62]" />
                 <Star size={13} className="fill-[#d6ad62] text-[#d6ad62]" />
                 <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d6ad62]" />
               </div>
 
-              <p className="mx-auto mt-6 max-w-3xl text-sm leading-8 text-[#b9a88f] sm:text-base sm:leading-9">
+              <p className="mx-auto mt-7 max-w-3xl text-sm leading-8 text-[#b9a88f] sm:text-base sm:leading-9">
                 {hindi
-                  ? "दशमहाविद्या देवी के दस दिव्य स्वरूपों की उपासना परंपरा है। प्रत्येक स्वरूप अपने विशिष्ट आध्यात्मिक महत्व, शक्ति और प्रतीकात्मक स्वरूप के लिए जाना जाता है।"
-                  : "The Dashamahavidya tradition represents ten divine forms of the Goddess. Each form holds its own spiritual significance, divine power and symbolism in the Shakta tradition."}
+                  ? "दशमहाविद्या शाक्त परंपरा में आदिशक्ति के दस दिव्य स्वरूपों की उपासना का महत्वपूर्ण आधार है। प्रत्येक महाविद्या अपने विशिष्ट स्वरूप, प्रतीक, आध्यात्मिक महत्व और दिव्य ऊर्जा के माध्यम से जीवन को समझने की एक अलग दृष्टि प्रदान करती हैं। आइए, श्रद्धा और भक्ति के साथ इन दस स्वरूपों के बारे में जानें।"
+                  : "The Dashamahavidya tradition celebrates ten divine manifestations of the Supreme Goddess. Each Mahavidya represents a distinct expression of divine energy, spiritual wisdom and sacred symbolism. Explore their stories and significance through this journey into the timeless traditions of Shakti worship."}
               </p>
 
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="#mahavidya-list"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#d6ad62] px-7 py-3 text-sm font-bold text-[#17110d] shadow-lg shadow-[#d6ad62]/10 transition hover:-translate-y-1 hover:bg-[#f0d18e]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-[#d6ad62] to-[#f0d18e] px-7 py-3 text-sm font-bold text-[#17110d] shadow-lg shadow-[#d6ad62]/15 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  {hindi ? "दस स्वरूप देखें" : "Explore Ten Forms"}
+                  {hindi ? "दस स्वरूपों के दर्शन करें" : "Explore Ten Forms"}
                   <ArrowRight size={17} />
                 </a>
 
@@ -202,30 +204,18 @@ export default function DashamahavidyaPage() {
               </div>
             </div>
 
-            {/* HERO HIGHLIGHTS */}
-            <div className="mx-auto mt-14 grid max-w-3xl grid-cols-3 divide-x divide-[#d6ad62]/20 rounded-2xl border border-[#d6ad62]/20 bg-[#17110d]/75 px-2 py-5 backdrop-blur sm:mt-16 sm:px-8 sm:py-7">
+            {/* HIGHLIGHTS */}
+            <div className="mx-auto mt-14 grid max-w-4xl grid-cols-3 divide-x divide-[#d6ad62]/20 rounded-2xl border border-[#d6ad62]/20 bg-[#17110d]/80 px-2 py-5 shadow-2xl shadow-black/20 backdrop-blur sm:mt-16 sm:px-8 sm:py-7">
               {[
-                {
-                  number: "10",
-                  en: "Divine Forms",
-                  hi: "दिव्य स्वरूप",
-                },
-                {
-                  number: "Shakti",
-                  en: "Divine Energy",
-                  hi: "दिव्य शक्ति",
-                },
-                {
-                  number: "Wisdom",
-                  en: "Spiritual Wisdom",
-                  hi: "आध्यात्मिक ज्ञान",
-                },
+                { number: "10", en: "Divine Forms", hi: "दिव्य स्वरूप" },
+                { number: "Shakti", en: "Divine Energy", hi: "दिव्य शक्ति" },
+                { number: "Wisdom", en: "Spiritual Wisdom", hi: "आध्यात्मिक ज्ञान" },
               ].map((item) => (
                 <div key={item.number} className="px-2 text-center">
-                  <p className="font-[var(--font-playfair)] text-lg font-semibold text-[#e6c27d] sm:text-2xl">
+                  <p className="font-[var(--font-playfair)] text-base font-semibold text-[#e6c27d] sm:text-2xl">
                     {item.number}
                   </p>
-                  <p className="mt-2 text-[10px] text-[#a99a83] sm:text-xs">
+                  <p className="mt-2 text-[9px] text-[#a99a83] sm:text-xs">
                     {hindi ? item.hi : item.en}
                   </p>
                 </div>
@@ -246,25 +236,68 @@ export default function DashamahavidyaPage() {
               }
               description={
                 hindi
-                  ? "इन दस स्वरूपों को भारतीय आध्यात्मिक और शाक्त परंपराओं में विशेष स्थान प्राप्त है। प्रत्येक महाविद्या अपने अनूठे स्वरूप और महत्व को दर्शाती हैं।"
-                  : "These ten forms hold a special place in Indian spiritual and Shakta traditions. Each Mahavidya represents a distinct aspect of divine wisdom and energy."
+                  ? "भारतीय आध्यात्मिक और शाक्त परंपराओं में इन दस स्वरूपों का विशेष स्थान है। प्रत्येक महाविद्या अपने अनूठे स्वरूप और आध्यात्मिक महत्व के माध्यम से आदिशक्ति की अनंत महिमा को प्रकट करती हैं।"
+                  : "The ten Mahavidyas hold a revered place in Indian spiritual and Shakta traditions. Each form reveals a distinct aspect of the infinite wisdom, compassion and power of the Divine Mother."
               }
             />
           </div>
 
-          <div className="mx-auto mt-10 flex max-w-4xl items-center gap-4 rounded-2xl border border-[#d6ad62]/15 bg-gradient-to-r from-[#d6ad62]/10 via-[#17110d] to-[#d6ad62]/5 p-5 sm:p-7">
+          <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-3">
+            {[
+              {
+                icon: Crown,
+                titleEn: "Divine Power",
+                titleHi: "दिव्य शक्ति",
+                textEn: "Ten expressions of the Supreme Goddess.",
+                textHi: "परम शक्ति के दस दिव्य स्वरूप।",
+              },
+              {
+                icon: BookOpen,
+                titleEn: "Ancient Wisdom",
+                titleHi: "प्राचीन ज्ञान",
+                textEn: "A sacred tradition of spiritual understanding.",
+                textHi: "आध्यात्मिक ज्ञान की पावन परंपरा।",
+              },
+              {
+                icon: Heart,
+                titleEn: "Faith & Devotion",
+                titleHi: "श्रद्धा और भक्ति",
+                textEn: "A journey of devotion and inner reflection.",
+                textHi: "भक्ति, श्रद्धा और आत्मचिंतन की यात्रा।",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.titleEn}
+                  className="rounded-2xl border border-[#d6ad62]/15 bg-gradient-to-br from-[#21170f] to-[#17100b] p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-[#d6ad62]/40"
+                >
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#d6ad62]/25 bg-[#d6ad62]/10">
+                    <Icon size={22} className="text-[#d6ad62]" />
+                  </div>
+                  <h3 className="mt-4 font-[var(--font-playfair)] text-lg font-semibold text-[#e6c27d]">
+                    {hindi ? item.titleHi : item.titleEn}
+                  </h3>
+                  <p className="mt-2 text-xs leading-6 text-[#a99a83]">
+                    {hindi ? item.textHi : item.textEn}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mx-auto mt-8 flex max-w-5xl items-start gap-4 rounded-2xl border border-[#d6ad62]/15 bg-gradient-to-r from-[#d6ad62]/10 via-[#17110d] to-[#d6ad62]/5 p-5 sm:p-7">
             <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#d6ad62]/25 bg-[#d6ad62]/10 sm:flex">
               <Sun size={28} className="text-[#d6ad62]" />
             </div>
-
             <div>
               <h2 className="font-[var(--font-playfair)] text-lg font-semibold text-[#e6c27d] sm:text-xl">
                 {hindi ? "दिव्य ज्ञान और शक्ति का संगम" : "A Journey of Divine Wisdom"}
               </h2>
               <p className="mt-2 text-xs leading-7 text-[#a99a83] sm:text-sm">
                 {hindi
-                  ? "दशमहाविद्या के प्रत्येक स्वरूप को श्रद्धा और भक्ति के साथ समझना आध्यात्मिक परंपरा का एक महत्वपूर्ण भाग है।"
-                  : "Discover the symbolism and spiritual significance of each form through the timeless traditions of Shakti worship."}
+                  ? "दशमहाविद्या के प्रत्येक स्वरूप को श्रद्धा और भक्ति के साथ समझना आध्यात्मिक परंपरा का एक महत्वपूर्ण भाग है। यहाँ दिया गया परिचय भक्तों को इन स्वरूपों के प्रतीकात्मक और आध्यात्मिक महत्व से परिचित कराने का एक सरल प्रयास है।"
+                  : "Understanding each Mahavidya with reverence is an important part of the Shakta tradition. These introductions offer a simple way to explore their symbolism and spiritual significance."}
               </p>
             </div>
           </div>
@@ -281,7 +314,8 @@ export default function DashamahavidyaPage() {
           <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-9 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
               <div>
-                <p className="mb-3 text-[10px] font-bold tracking-[0.25em] text-[#d6ad62] sm:text-xs">
+                <p className="mb-3 flex items-center gap-2 text-[10px] font-bold tracking-[0.25em] text-[#d6ad62] sm:text-xs">
+                  <Sparkles size={14} />
                   {hindi ? "दस दिव्य स्वरूप" : "THE TEN MAHAVIDYAS"}
                 </p>
                 <h2 className="font-[var(--font-playfair)] text-2xl font-semibold text-[#f3e4ca] sm:text-4xl">
@@ -291,8 +325,8 @@ export default function DashamahavidyaPage() {
 
               <p className="max-w-sm text-xs leading-7 text-[#8f7c60] sm:text-sm">
                 {hindi
-                  ? "प्रत्येक स्वरूप की अपनी विशेषता और आध्यात्मिक महत्ता है।"
-                  : "Each divine form carries its own symbolism and spiritual significance."}
+                  ? "हर स्वरूप में छिपा है एक विशेष आध्यात्मिक संदेश।"
+                  : "Every divine form carries a unique spiritual message and symbolism."}
               </p>
             </div>
 
@@ -300,14 +334,16 @@ export default function DashamahavidyaPage() {
               {mahavidyas.map((item, index) => {
                 const title = hindi ? item.hi : item.en;
                 const subtitle = hindi ? item.subtitleHi : item.subtitleEn;
-                const description = hindi
-                  ? item.descriptionHi
-                  : item.descriptionEn;
+                const description = hindi ? item.descriptionHi : item.descriptionEn;
 
                 return (
                   <article
                     key={item.en}
-                    className="group relative overflow-hidden rounded-2xl border border-[#d6ad62]/20 bg-[#1b130d] transition-all duration-500 hover:-translate-y-2 hover:border-[#d6ad62]/60 hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+                    className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-[#1b130d] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_65px_rgba(0,0,0,0.4)] ${
+                      item.featured
+                        ? "border-[#d6ad62]/60 shadow-[0_0_35px_rgba(214,173,98,0.09)]"
+                        : "border-[#d6ad62]/20 hover:border-[#d6ad62]/60"
+                    }`}
                   >
                     {/* IMAGE */}
                     <div className="relative aspect-[16/11] overflow-hidden bg-[#24190f]">
@@ -318,7 +354,7 @@ export default function DashamahavidyaPage() {
                         className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                       />
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#100904] via-[#100904]/10 to-transparent opacity-90" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#100904] via-[#100904]/20 to-[#100904]/5" />
 
                       <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#e6c27d]/50 bg-[#100904]/85 text-sm font-semibold text-[#e6c27d] shadow-lg backdrop-blur">
                         {String(index + 1).padStart(2, "0")}
@@ -327,6 +363,13 @@ export default function DashamahavidyaPage() {
                       <div className="absolute right-4 top-4 rounded-full border border-[#e6c27d]/30 bg-[#100904]/75 p-2 text-[#e6c27d] backdrop-blur">
                         <Flower2 size={17} />
                       </div>
+
+                      {item.featured && (
+                        <div className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-[#e6c27d]/50 bg-[#100904]/85 px-3 py-1.5 text-[9px] font-bold tracking-wider text-[#f0d18e] backdrop-blur">
+                          <Star size={11} className="fill-current" />
+                          {hindi ? "विशेष स्वरूप" : "FEATURED"}
+                        </div>
+                      )}
 
                       <div className="absolute bottom-4 left-5 right-5">
                         <p className="mb-2 text-[9px] font-bold tracking-[0.22em] text-[#e6c27d] sm:text-[10px]">
@@ -338,26 +381,33 @@ export default function DashamahavidyaPage() {
                       </div>
                     </div>
 
-                    {/* CARD CONTENT */}
-                    <div className="p-5 sm:p-6">
+                    {/* CONTENT */}
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <p className="flex items-center gap-2 text-[10px] font-semibold tracking-wide text-[#d6ad62] sm:text-xs">
                         <Sparkles size={13} />
                         {subtitle}
                       </p>
 
-                      <p className="mt-4 min-h-[72px] text-xs leading-7 text-[#a99a83] sm:text-sm">
+                      <p className="mt-4 flex-1 text-xs leading-7 text-[#b9a88f] sm:text-sm sm:leading-8">
                         {description}
                       </p>
 
                       <div className="my-5 h-px bg-gradient-to-r from-[#d6ad62]/30 via-[#d6ad62]/10 to-transparent" />
 
-                      {item.en === "Maa Baglamukhi" ? (
+                      {item.featured ? (
                         <Link
                           href="/about"
-                          className="inline-flex min-h-10 items-center gap-2 text-xs font-bold text-[#e6c27d] transition-all hover:gap-3 hover:text-[#f0d18e] sm:text-sm"
+                          className="inline-flex min-h-10 items-center justify-between gap-2 text-xs font-bold text-[#e6c27d] transition-all hover:text-[#f0d18e] sm:text-sm"
                         >
-                          {hindi ? "माँ बगलामुखी के बारे में जानें" : "Discover Maa Baglamukhi"}
-                          <ArrowRight size={16} />
+                          <span>
+                            {hindi
+                              ? "माँ बगलामुखी के बारे में जानें"
+                              : "Discover Maa Baglamukhi"}
+                          </span>
+                          <ArrowRight
+                            size={17}
+                            className="shrink-0 transition-transform group-hover:translate-x-1"
+                          />
                         </Link>
                       ) : (
                         <div className="flex items-center justify-between text-[10px] text-[#8f7c60] sm:text-xs">
@@ -380,11 +430,11 @@ export default function DashamahavidyaPage() {
         </section>
 
         {/* BAGLAMUKHI CTA */}
-        <section className="relative overflow-hidden border-b border-[#d6ad62]/15 bg-[#17110d]">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(214,173,98,0.12),transparent_65%)]" />
+        <section className="relative isolate overflow-hidden border-b border-[#d6ad62]/15 bg-[#17110d]">
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(214,173,98,0.15),transparent_65%)]" />
 
           <div className="relative mx-auto max-w-5xl px-4 py-16 text-center sm:px-8 sm:py-24">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#d6ad62]/40 bg-[#d6ad62]/10 shadow-[0_0_45px_rgba(214,173,98,0.10)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#d6ad62]/40 bg-[#d6ad62]/10 shadow-[0_0_45px_rgba(214,173,98,0.12)]">
               <Flower2 size={32} className="text-[#e6c27d]" />
             </div>
 
@@ -400,17 +450,27 @@ export default function DashamahavidyaPage() {
 
             <p className="mx-auto mt-5 max-w-2xl text-xs leading-8 text-[#a99a83] sm:text-sm">
               {hindi
-                ? "माँ बगलामुखी से जुड़ी पूजा, हवन और धार्मिक अनुष्ठानों की जानकारी प्राप्त करें।"
-                : "Explore information about pooja, havan and traditional spiritual rituals associated with Maa Baglamukhi."}
+                ? "माँ बगलामुखी से जुड़ी पूजा, हवन और पारंपरिक धार्मिक अनुष्ठानों के बारे में जानें। अपनी श्रद्धा और आवश्यकता के अनुसार पूजा संबंधी जानकारी प्राप्त करने के लिए हमसे संपर्क करें।"
+                : "Explore traditional pooja, havan and spiritual rituals associated with Maa Baglamukhi. Connect with us to learn more about the rituals and available arrangements."}
             </p>
 
-            <Link
-              href="/pooja-havan"
-              className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-gradient-to-r from-[#d6ad62] to-[#f0d18e] px-8 py-3.5 text-sm font-bold text-[#17110d] shadow-xl shadow-[#d6ad62]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[#d6ad62]/20"
-            >
-              {hindi ? "पूजा एवं हवन देखें" : "Explore Pooja & Havan"}
-              <ArrowUpRight size={18} />
-            </Link>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/pooja-havan"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-gradient-to-r from-[#d6ad62] to-[#f0d18e] px-8 py-3.5 text-sm font-bold text-[#17110d] shadow-xl shadow-[#d6ad62]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[#d6ad62]/20"
+              >
+                {hindi ? "पूजा एवं हवन देखें" : "Explore Pooja & Havan"}
+                <ArrowUpRight size={18} />
+              </Link>
+
+              <Link
+                href="/booking"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#d6ad62]/40 bg-[#d6ad62]/5 px-8 py-3.5 text-sm font-semibold text-[#e6c27d] transition duration-300 hover:-translate-y-1 hover:border-[#d6ad62] hover:bg-[#d6ad62]/10"
+              >
+                {hindi ? "पूजा संबंधी पूछताछ" : "Enquire About Pooja"}
+                <ArrowRight size={17} />
+              </Link>
+            </div>
           </div>
         </section>
       </main>
