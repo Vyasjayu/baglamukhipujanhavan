@@ -31,7 +31,7 @@ const devanagari = Noto_Sans_Devanagari({
 
 export const metadata: Metadata = {
   title: {
-    default: "Pitambara Dham | Maa Baglamukhi",
+    default: "Nalkheda Dham | Maa Baglamukhi",
     template: "%s | Pitambara Dham",
   },
   description:
