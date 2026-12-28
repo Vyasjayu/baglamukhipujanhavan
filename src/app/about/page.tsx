@@ -310,23 +310,31 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#100904] text-[#f3e4ca]">
+   <div className="relative isolate min-h-screen overflow-hidden bg-[#160c06] text-[#f3e4ca]">
 
       {/* BACKGROUND */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div
-          className="absolute -inset-[8%] bg-cover bg-center opacity-55"
-          style={{
-            backgroundImage: "url('/images/temple-bg.jpg')",
-            animation: "templeBackground 100s ease-in-out infinite alternate",
-            willChange: "transform",
-          }}
-        />
-        <div className="absolute inset-0 bg-[#100904]/42" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(214,173,98,0.20),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(16,9,4,0.28)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#100904]/20 via-transparent to-[#100904]/55" />
-      </div>
+
+    {/* BRIGHT TEMPLE BACKGROUND */}
+    {/* <div className="relative isolate min-h-screen overflow-hidden bg-[#1b1009] text-[#f3e4ca]"> */}
+  <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div
+      className="absolute -inset-[8%] bg-cover bg-center opacity-100"
+      style={{
+        backgroundImage: "url('/images/templebg.jpg')",
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: "center center",
+        backgroundSize: "cover",
+        filter: "brightness(0.82) contrast(1.08) saturate(0.95)",
+        animation: "templeBackground 100s ease-in-out infinite alternate",
+        willChange: "transform",
+      }}
+    />
+
+    <div className="absolute inset-0 bg-[#160c06]/45" />
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(214,173,98,0.12),transparent_60%)]" />
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(16,9,4,0.22)_100%)]" />
+    <div className="absolute inset-0 bg-gradient-to-b from-[#1b1009]/15 via-transparent to-[#1b1009]/45" />
+  </div>
 
       {/* ANIMATIONS */}
       <style jsx global>{`

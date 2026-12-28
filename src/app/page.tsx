@@ -32,6 +32,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SectionHeading from "@/components/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import CallButton from "@/components/CallButton";
 
 /* ---------------------------------------------
    Reveal Animation
@@ -376,7 +377,7 @@ export default function Home() {
       description: isHindi
         ? "माँ बगलामुखी को समर्पित विशेष हवन अनुष्ठान। इसमें पारंपरिक पूजा, संकल्प, मंत्र-जाप और हवन विधि से जुड़ी जानकारी प्राप्त करें। आयोजन की सामग्री और अवधि के बारे में भी पहले चर्चा की जा सकती है।"
         : "A special havan ritual dedicated to Maa Baglamukhi. Learn about traditional worship, sankalp, mantra recitation and havan arrangements. Details about materials and duration can be discussed in advance.",
-      href: "/pooja/baglamukhi-havan",
+      href: "/pooja-havan",
     },
     {
       icon: Flower2,
@@ -1208,6 +1209,7 @@ export default function Home() {
         </main>
 
         <Footer />
+        <CallButton />
         <WhatsAppButton />
       </div>
     </div>

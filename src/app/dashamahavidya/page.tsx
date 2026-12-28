@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -140,13 +141,65 @@ export default function DashamahavidyaPage() {
   const hindi = lang === "hi";
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#100904] text-[#f3e4ca]">
+    <div className="relative isolate min-h-screen overflow-x-hidden bg-[#160c06] text-[#f3e4ca]">
+      {/* FIXED BACKGROUND IMAGE */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div
+          className="absolute -inset-[6%] bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/images/templebg.jpg')",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center center",
+            backgroundSize: "cover",
+            filter: "brightness(0.82) contrast(1.08) saturate(0.95)",
+            animation: "mahavidyaBackground 100s ease-in-out infinite alternate",
+            willChange: "transform",
+          }}
+        />
+
+        {/* Dark warm overlay */}
+        <div className="absolute inset-0 bg-[#160c06]/55" />
+
+        {/* Golden ambient light */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(214,173,98,0.12),transparent_60%)]" />
+
+        {/* Soft vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(10,5,2,0.30)_100%)]" />
+
+        {/* Bottom depth */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#160c06]/10 via-transparent to-[#160c06]/40" />
+      </div>
+
+      <style jsx global>{`
+        @keyframes mahavidyaBackground {
+          0% {
+            transform: scale(1.04);
+          }
+          50% {
+            transform: scale(1.09);
+          }
+          100% {
+            transform: scale(1.13);
+          }
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mahavidya-motion {
+            animation: none !important;
+          }
+        }
+      `}</style>
+
       <Header />
 
       <main>
         {/* HERO */}
         <section className="relative isolate overflow-hidden border-b border-[#d6ad62]/20">
-          <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(214,173,98,0.22),transparent_62%)]" />
+          <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(214,173,98,0.18),transparent_62%)]" />
           <div className="absolute -left-32 top-20 -z-10 h-80 w-80 rounded-full bg-[#a56a25]/10 blur-[110px]" />
           <div className="absolute -right-32 bottom-0 -z-10 h-96 w-96 rounded-full bg-[#d6ad62]/10 blur-[120px]" />
 
@@ -179,7 +232,7 @@ export default function DashamahavidyaPage() {
                 <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d6ad62]" />
               </div>
 
-              <p className="mx-auto mt-7 max-w-3xl text-sm leading-8 text-[#b9a88f] sm:text-base sm:leading-9">
+              <p className="mx-auto mt-7 max-w-3xl text-sm leading-8 text-[#c4b397] sm:text-base sm:leading-9">
                 {hindi
                   ? "दशमहाविद्या शाक्त परंपरा में आदिशक्ति के दस दिव्य स्वरूपों की उपासना का महत्वपूर्ण आधार है। प्रत्येक महाविद्या अपने विशिष्ट स्वरूप, प्रतीक, आध्यात्मिक महत्व और दिव्य ऊर्जा के माध्यम से जीवन को समझने की एक अलग दृष्टि प्रदान करती हैं। आइए, श्रद्धा और भक्ति के साथ इन दस स्वरूपों के बारे में जानें।"
                   : "The Dashamahavidya tradition celebrates ten divine manifestations of the Supreme Goddess. Each Mahavidya represents a distinct expression of divine energy, spiritual wisdom and sacred symbolism. Explore their stories and significance through this journey into the timeless traditions of Shakti worship."}
@@ -196,7 +249,7 @@ export default function DashamahavidyaPage() {
 
                 <Link
                   href="/pooja-havan"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d6ad62]/35 bg-[#d6ad62]/5 px-7 py-3 text-sm font-semibold text-[#e6c27d] transition hover:-translate-y-1 hover:border-[#d6ad62] hover:bg-[#d6ad62]/10"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d6ad62]/35 bg-[#160c06]/55 px-7 py-3 text-sm font-semibold text-[#e6c27d] backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#d6ad62] hover:bg-[#d6ad62]/10"
                 >
                   {hindi ? "पूजा एवं हवन" : "Pooja & Havan"}
                   <ArrowUpRight size={17} />
@@ -205,7 +258,7 @@ export default function DashamahavidyaPage() {
             </div>
 
             {/* HIGHLIGHTS */}
-            <div className="mx-auto mt-14 grid max-w-4xl grid-cols-3 divide-x divide-[#d6ad62]/20 rounded-2xl border border-[#d6ad62]/20 bg-[#17110d]/80 px-2 py-5 shadow-2xl shadow-black/20 backdrop-blur sm:mt-16 sm:px-8 sm:py-7">
+            <div className="mx-auto mt-14 grid max-w-4xl grid-cols-3 divide-x divide-[#d6ad62]/20 rounded-2xl border border-[#d6ad62]/20 bg-[#17110d]/85 px-2 py-5 shadow-2xl shadow-black/30 backdrop-blur-md sm:mt-16 sm:px-8 sm:py-7">
               {[
                 { number: "10", en: "Divine Forms", hi: "दिव्य स्वरूप" },
                 { number: "Shakti", en: "Divine Energy", hi: "दिव्य शक्ति" },
@@ -215,7 +268,7 @@ export default function DashamahavidyaPage() {
                   <p className="font-[var(--font-playfair)] text-base font-semibold text-[#e6c27d] sm:text-2xl">
                     {item.number}
                   </p>
-                  <p className="mt-2 text-[9px] text-[#a99a83] sm:text-xs">
+                  <p className="mt-2 text-[9px] text-[#b9a88f] sm:text-xs">
                     {hindi ? item.hi : item.en}
                   </p>
                 </div>
@@ -225,7 +278,7 @@ export default function DashamahavidyaPage() {
         </section>
 
         {/* INTRODUCTION */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
+        <section className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <SectionHeading
               eyebrow={hindi ? "शक्ति की उपासना" : "DIVINE FEMININE POWER"}
@@ -267,18 +320,21 @@ export default function DashamahavidyaPage() {
               },
             ].map((item) => {
               const Icon = item.icon;
+
               return (
                 <div
                   key={item.titleEn}
-                  className="rounded-2xl border border-[#d6ad62]/15 bg-gradient-to-br from-[#21170f] to-[#17100b] p-5 text-center transition duration-300 hover:-translate-y-1 hover:border-[#d6ad62]/40"
+                  className="rounded-2xl border border-[#d6ad62]/20 bg-[#1b130d]/90 p-5 text-center shadow-lg shadow-black/15 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[#d6ad62]/45"
                 >
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#d6ad62]/25 bg-[#d6ad62]/10">
                     <Icon size={22} className="text-[#d6ad62]" />
                   </div>
+
                   <h3 className="mt-4 font-[var(--font-playfair)] text-lg font-semibold text-[#e6c27d]">
                     {hindi ? item.titleHi : item.titleEn}
                   </h3>
-                  <p className="mt-2 text-xs leading-6 text-[#a99a83]">
+
+                  <p className="mt-2 text-xs leading-6 text-[#c0ad91]">
                     {hindi ? item.textHi : item.textEn}
                   </p>
                 </div>
@@ -286,15 +342,17 @@ export default function DashamahavidyaPage() {
             })}
           </div>
 
-          <div className="mx-auto mt-8 flex max-w-5xl items-start gap-4 rounded-2xl border border-[#d6ad62]/15 bg-gradient-to-r from-[#d6ad62]/10 via-[#17110d] to-[#d6ad62]/5 p-5 sm:p-7">
+          <div className="mx-auto mt-8 flex max-w-5xl items-start gap-4 rounded-2xl border border-[#d6ad62]/20 bg-[#1b130d]/85 p-5 shadow-lg shadow-black/15 backdrop-blur-md sm:p-7">
             <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#d6ad62]/25 bg-[#d6ad62]/10 sm:flex">
               <Sun size={28} className="text-[#d6ad62]" />
             </div>
+
             <div>
               <h2 className="font-[var(--font-playfair)] text-lg font-semibold text-[#e6c27d] sm:text-xl">
                 {hindi ? "दिव्य ज्ञान और शक्ति का संगम" : "A Journey of Divine Wisdom"}
               </h2>
-              <p className="mt-2 text-xs leading-7 text-[#a99a83] sm:text-sm">
+
+              <p className="mt-2 text-xs leading-7 text-[#c0ad91] sm:text-sm">
                 {hindi
                   ? "दशमहाविद्या के प्रत्येक स्वरूप को श्रद्धा और भक्ति के साथ समझना आध्यात्मिक परंपरा का एक महत्वपूर्ण भाग है। यहाँ दिया गया परिचय भक्तों को इन स्वरूपों के प्रतीकात्मक और आध्यात्मिक महत्व से परिचित कराने का एक सरल प्रयास है।"
                   : "Understanding each Mahavidya with reverence is an important part of the Shakta tradition. These introductions offer a simple way to explore their symbolism and spiritual significance."}
@@ -306,10 +364,11 @@ export default function DashamahavidyaPage() {
         {/* MAHAVIDYA CARDS */}
         <section
           id="mahavidya-list"
-          className="relative border-y border-[#d6ad62]/10 bg-[#130c07] py-16 sm:py-20"
+          className="relative isolate border-y border-[#d6ad62]/15 py-16 sm:py-20"
         >
-          <div className="pointer-events-none absolute left-0 top-0 h-80 w-80 rounded-full bg-[#d6ad62]/5 blur-[110px]" />
-          <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#a56a25]/5 blur-[110px]" />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-[#100904]/40" />
+          <div className="pointer-events-none absolute left-0 top-0 -z-10 h-80 w-80 rounded-full bg-[#d6ad62]/5 blur-[110px]" />
+          <div className="pointer-events-none absolute bottom-0 right-0 -z-10 h-80 w-80 rounded-full bg-[#a56a25]/5 blur-[110px]" />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-9 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
@@ -318,12 +377,13 @@ export default function DashamahavidyaPage() {
                   <Sparkles size={14} />
                   {hindi ? "दस दिव्य स्वरूप" : "THE TEN MAHAVIDYAS"}
                 </p>
+
                 <h2 className="font-[var(--font-playfair)] text-2xl font-semibold text-[#f3e4ca] sm:text-4xl">
                   {hindi ? "महाविद्याओं का परिचय" : "Discover Each Mahavidya"}
                 </h2>
               </div>
 
-              <p className="max-w-sm text-xs leading-7 text-[#8f7c60] sm:text-sm">
+              <p className="max-w-sm text-xs leading-7 text-[#c0ad91] sm:text-sm">
                 {hindi
                   ? "हर स्वरूप में छिपा है एक विशेष आध्यात्मिक संदेश।"
                   : "Every divine form carries a unique spiritual message and symbolism."}
@@ -334,15 +394,17 @@ export default function DashamahavidyaPage() {
               {mahavidyas.map((item, index) => {
                 const title = hindi ? item.hi : item.en;
                 const subtitle = hindi ? item.subtitleHi : item.subtitleEn;
-                const description = hindi ? item.descriptionHi : item.descriptionEn;
+                const description = hindi
+                  ? item.descriptionHi
+                  : item.descriptionEn;
 
                 return (
                   <article
                     key={item.en}
-                    className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-[#1b130d] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_65px_rgba(0,0,0,0.4)] ${
+                    className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-[#1b130d]/95 shadow-xl shadow-black/20 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_65px_rgba(0,0,0,0.45)] ${
                       item.featured
                         ? "border-[#d6ad62]/60 shadow-[0_0_35px_rgba(214,173,98,0.09)]"
-                        : "border-[#d6ad62]/20 hover:border-[#d6ad62]/60"
+                        : "border-[#d6ad62]/25 hover:border-[#d6ad62]/60"
                     }`}
                   >
                     {/* IMAGE */}
@@ -375,6 +437,7 @@ export default function DashamahavidyaPage() {
                         <p className="mb-2 text-[9px] font-bold tracking-[0.22em] text-[#e6c27d] sm:text-[10px]">
                           {hindi ? "दिव्य महाविद्या" : "DIVINE MAHAVIDYA"}
                         </p>
+
                         <h3 className="font-[var(--font-playfair)] text-xl font-semibold text-white drop-shadow-lg sm:text-2xl">
                           {title}
                         </h3>
@@ -388,7 +451,7 @@ export default function DashamahavidyaPage() {
                         {subtitle}
                       </p>
 
-                      <p className="mt-4 flex-1 text-xs leading-7 text-[#b9a88f] sm:text-sm sm:leading-8">
+                      <p className="mt-4 flex-1 text-xs leading-7 text-[#c0ad91] sm:text-sm sm:leading-8">
                         {description}
                       </p>
 
@@ -404,17 +467,19 @@ export default function DashamahavidyaPage() {
                               ? "माँ बगलामुखी के बारे में जानें"
                               : "Discover Maa Baglamukhi"}
                           </span>
+
                           <ArrowRight
                             size={17}
                             className="shrink-0 transition-transform group-hover:translate-x-1"
                           />
                         </Link>
                       ) : (
-                        <div className="flex items-center justify-between text-[10px] text-[#8f7c60] sm:text-xs">
+                        <div className="flex items-center justify-between text-[10px] text-[#b9a88f] sm:text-xs">
                           <span className="flex items-center gap-2">
                             <ShieldCheck size={14} className="text-[#d6ad62]" />
                             {hindi ? "दशमहाविद्या स्वरूप" : "Mahavidya Form"}
                           </span>
+
                           <ChevronRight
                             size={16}
                             className="text-[#d6ad62]/60 transition-transform group-hover:translate-x-1"
@@ -430,7 +495,8 @@ export default function DashamahavidyaPage() {
         </section>
 
         {/* BAGLAMUKHI CTA */}
-        <section className="relative isolate overflow-hidden border-b border-[#d6ad62]/15 bg-[#17110d]">
+        <section className="relative isolate overflow-hidden border-b border-[#d6ad62]/15">
+          <div className="absolute inset-0 -z-10 bg-[#160c06]/65" />
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(214,173,98,0.15),transparent_65%)]" />
 
           <div className="relative mx-auto max-w-5xl px-4 py-16 text-center sm:px-8 sm:py-24">
@@ -448,7 +514,7 @@ export default function DashamahavidyaPage() {
                 : "Maa Baglamukhi Pooja & Havan"}
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-xs leading-8 text-[#a99a83] sm:text-sm">
+            <p className="mx-auto mt-5 max-w-2xl text-xs leading-8 text-[#c0ad91] sm:text-sm">
               {hindi
                 ? "माँ बगलामुखी से जुड़ी पूजा, हवन और पारंपरिक धार्मिक अनुष्ठानों के बारे में जानें। अपनी श्रद्धा और आवश्यकता के अनुसार पूजा संबंधी जानकारी प्राप्त करने के लिए हमसे संपर्क करें।"
                 : "Explore traditional pooja, havan and spiritual rituals associated with Maa Baglamukhi. Connect with us to learn more about the rituals and available arrangements."}
