@@ -11,6 +11,7 @@ import {
   Flower2,
   ChevronRight,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
@@ -23,10 +24,12 @@ const navigation = [
   { key: "pooja", href: "/pooja-havan" },
   { key: "gallery", href: "/gallery" },
   { key: "contact", href: "/contact" },
+  // { key: "admin", href: "/admin/login", admin: true },
 ] as const;
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const { t, lang } = useLanguage();
   const pathname = usePathname();
 
@@ -36,6 +39,12 @@ export default function Header() {
   };
 
   const closeMenu = () => setMobileMenuOpen(false);
+
+  // Admin label is independent of LanguageContext translations.
+  const getLabel = (item: (typeof navigation)[number]) => {
+    // if (item.key === "admin") return lang === "hi" ? "एडमिन" : "Admin";
+    return t[item.key];
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#d6ad62]/20 bg-[#100904]/95 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-2xl">
@@ -53,9 +62,7 @@ export default function Header() {
           </div>
 
           <p className="text-[10px] tracking-wider text-[#a99a83]">
-            {lang === "hi"
-              ? "नलखेड़ा धाम"
-              : "NALKHEDA DHAM"}
+            {lang === "hi" ? "नलखेड़ा धाम" : "NALKHEDA DHAM"}
           </p>
         </div>
       </div>
@@ -104,19 +111,21 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative rounded-full px-3 py-2.5 text-[13px] font-medium transition-all duration-300 ${
+                className={`group relative flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[13px] font-medium transition-all duration-300 ${
                   active
                     ? "bg-[#d6ad62]/10 text-[#f0d18e]"
                     : "text-[#cdbfa9] hover:bg-[#d6ad62]/8 hover:text-[#f0d18e]"
                 }`}
               >
-                {t[item.key]}
+                {/* {item.key === "admin" && (
+                  <ShieldCheck size={14} className="text-[#d6ad62]" />
+                )} */}
+
+                {getLabel(item)}
 
                 <span
                   className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#d6ad62] transition-all duration-300 ${
-                    active
-                      ? "w-5"
-                      : "w-0 group-hover:w-5"
+                    active ? "w-5" : "w-0 group-hover:w-5"
                   }`}
                 />
               </Link>
@@ -152,11 +161,7 @@ export default function Header() {
             aria-controls="mobile-navigation"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6ad62]/30 bg-[#21170f] text-[#f3e4ca] transition-all duration-300 hover:border-[#d6ad62] hover:bg-[#d6ad62]/10 hover:text-[#f0d18e]"
           >
-            {mobileMenuOpen ? (
-              <X size={21} />
-            ) : (
-              <Menu size={21} />
-            )}
+            {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </div>
@@ -213,8 +218,12 @@ export default function Header() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
+                      {/* {item.key === "admin" && (
+                        <ShieldCheck size={16} className="text-[#d6ad62]" />
+                      )} */}
+
                       <span className="text-sm font-medium">
-                        {t[item.key]}
+                        {getLabel(item)}
                       </span>
                     </div>
 
