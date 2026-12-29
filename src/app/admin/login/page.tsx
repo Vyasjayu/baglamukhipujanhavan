@@ -237,7 +237,7 @@ export default function AdminLoginPage() {
 
         {/* Footer */}
         <p className="mt-7 text-center text-xs leading-6 text-[#8e7c63]">
-          © {new Date().getFullYear()} Baglamukhi Pujan Havan.
+          © 2027 Baglamukhi Pujan Havan.
           <br />
           All Rights Reserved.
         </p>
