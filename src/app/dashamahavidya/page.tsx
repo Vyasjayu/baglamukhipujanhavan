@@ -109,7 +109,7 @@ const mahavidyas = [
       "Maa Baglamukhi, also known as Maa Pitambara, is the eighth Mahavidya and is revered for her extraordinary power of Stambhan. Her divine energy symbolizes the ability to bring harmful actions, negative influences and uncontrolled speech to stillness. She is worshipped for protection, courage, clarity, victory over adversity and inner strength. Her yellow attire represents auspiciousness, spiritual radiance and the sacred Pitambara tradition. Devotees approach Maa Baglamukhi with faith and devotion for divine guidance and protection.",
     descriptionHi:
       "माँ बगलामुखी, जिन्हें माँ पीताम्बरा के नाम से भी जाना जाता है, दशमहाविद्याओं में आठवीं महाविद्या हैं। वे अपनी अद्भुत स्तंभन शक्ति के लिए विशेष रूप से पूजनीय हैं। उनकी दिव्य शक्ति हानिकारक गतिविधियों, नकारात्मक प्रभावों और अनियंत्रित वाणी को नियंत्रित करने का प्रतीक है। उनकी उपासना संरक्षण, साहस, स्पष्टता, विपरीत परिस्थितियों पर विजय और आंतरिक शक्ति के लिए की जाती है। उनका पीतवर्ण स्वरूप मंगल, आध्यात्मिक तेज और पीताम्बरा परंपरा का प्रतीक है। भक्त श्रद्धा और भक्ति के साथ माँ का आशीर्वाद एवं संरक्षण प्राप्त करने की कामना करते हैं।",
-    image: "/images/Baglamukhi.jpg",
+    image: "/images/baglamukhi.jpg",
     featured: true,
   },
   {
